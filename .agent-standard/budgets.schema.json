@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:portable-agent-standard:budgets:v1",
+  "title": "Local project spend analysis thresholds",
+  "description": "On-demand reporting metadata only; these thresholds do not limit or stop agent runs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "projects"],
+  "properties": {
+    "version": {"const": 1},
+    "projects": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["budget_usd", "window_hours", "alert_thresholds_usd", "alert_cooldown_hours"],
+        "properties": {
+          "budget_usd": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$", "description": "Spend threshold for reports; not an execution limit."},
+          "window_hours": {"type": "integer", "minimum": 1},
+          "alert_cooldown_hours": {"type": "integer", "minimum": 1},
+          "alert_thresholds_usd": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$"}}
+        }
+      }
+    }
+  }
+}

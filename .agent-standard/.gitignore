@@ -1,0 +1,9 @@
+usage-ledger.sqlite3
+usage-ledger.sqlite3-shm
+usage-ledger.sqlite3-wal
+budgets.json
+budget-alert-state.sqlite3
+budget-alert-state.sqlite3-shm
+budget-alert-state.sqlite3-wal
+codex-adapter.json
+antigravity-adapter.json

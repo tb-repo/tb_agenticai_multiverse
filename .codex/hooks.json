@@ -1,0 +1,32 @@
+{
+  "description": "Codex local usage-meter hooks. Review and trust before enabling.",
+  "hooks": {
+    "PostModelRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .agent-standard/codex_adapter.py",
+            "commandWindows": "python .agent-standard/codex_adapter.py",
+            "timeout": 30,
+            "statusMessage": "Recording Codex model usage"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .agent-standard/codex_adapter.py",
+            "commandWindows": "python .agent-standard/codex_adapter.py",
+            "timeout": 30,
+            "statusMessage": "Recording Codex tool action"
+          }
+        ]
+      }
+    ]
+  }
+}

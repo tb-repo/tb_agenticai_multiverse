@@ -1,0 +1,32 @@
+{
+  "description": "Optional Codex usage-meter hooks; copy to hooks.json, configure codex-adapter.json, then review and trust in Codex.",
+  "hooks": {
+    "PostModelRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .agent-standard/codex_adapter.py",
+            "commandWindows": "python .agent-standard/codex_adapter.py",
+            "timeout": 30,
+            "statusMessage": "Recording Codex model usage"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .agent-standard/codex_adapter.py",
+            "commandWindows": "python .agent-standard/codex_adapter.py",
+            "timeout": 30,
+            "statusMessage": "Recording Codex tool action"
+          }
+        ]
+      }
+    ]
+  }
+}

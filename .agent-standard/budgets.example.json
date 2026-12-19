@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "projects": {
+    "replace-with-stable-project-id": {
+      "budget_usd": "25.00",
+      "window_hours": 24,
+      "alert_thresholds_usd": ["5.00", "20.00"],
+      "alert_cooldown_hours": 24
+    }
+  }
+}

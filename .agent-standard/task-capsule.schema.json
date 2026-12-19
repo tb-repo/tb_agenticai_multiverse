@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:portable-agent-standard:task-capsule:v2",
+  "title": "Bounded agent task capsule",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task_id", "objective", "risk_tier", "data_classification", "assignment_role", "allowed_paths", "allowed_operations", "acceptance_criteria", "dependencies"],
+  "properties": {
+    "task_id": {"type": "string", "pattern": "\\S"},
+    "objective": {"type": "string", "pattern": "\\S"},
+    "risk_tier": {"enum": ["routine", "elevated", "critical"]},
+    "data_classification": {"enum": ["public", "internal", "confidential", "restricted"]},
+    "assignment_role": {"enum": ["Brahma", "Saraswati", "Vishvakarma", "Vishnu", "Shiva", "Parvati"]},
+    "model_profile": {"enum": ["role_default", "fast_low_cost", "coding", "reasoning", "security_review", "independent_verification"]},
+    "allowed_paths": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1, "description": "Workspace-relative path. Existing directories are subtree scopes; a directory that does not exist yet must end in a slash or backslash. Otherwise this is an exact path."}},
+    "allowed_operations": {"type": "array", "uniqueItems": true, "items": {"enum": ["inspect", "search", "propose_design", "write_assigned_paths", "run_checks", "delegate_role", "reconcile", "request_human_decision"]}},
+    "allowed_check_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "constraints": {"type": "array", "items": {"type": "string"}},
+    "repository_context": {"type": "array", "items": {"type": "string"}},
+    "acceptance_criteria": {"type": "array", "minItems": 1, "description": "The runtime business validator also enforces unique criterion_id values.", "items": {"type": "object", "additionalProperties": false, "required": ["criterion_id", "description"], "properties": {"criterion_id": {"type": "string", "pattern": "\\S"}, "description": {"type": "string", "pattern": "\\S"}}}},
+    "dependencies": {"type": "array", "items": {"type": "string"}},
+    "execution_limits": {"type": "object", "additionalProperties": false, "properties": {
+      "max_calls": {"type": "integer", "minimum": 1}, "max_input_tokens": {"type": "integer", "minimum": 1}, "max_output_tokens": {"type": "integer", "minimum": 1}, "max_elapsed_seconds": {"type": "integer", "minimum": 1}
+    }}
+  },
+  "allOf": [
+    {"if": {"properties": {"allowed_operations": {"contains": {"const": "run_checks"}}}, "required": ["allowed_operations"]}, "then": {"required": ["allowed_check_ids"], "properties": {"allowed_check_ids": {"minItems": 1}}}},
+    {"if": {"properties": {"allowed_operations": {"not": {"contains": {"const": "run_checks"}}}}, "required": ["allowed_operations"]}, "then": {"properties": {"allowed_check_ids": {"maxItems": 0}}}}
+  ]
+}

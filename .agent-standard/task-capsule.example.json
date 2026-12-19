@@ -1,0 +1,15 @@
+{
+  "task_id": "task-001",
+  "objective": "Implement the assigned bounded software change",
+  "risk_tier": "routine",
+  "data_classification": "internal",
+  "assignment_role": "Vishnu",
+  "model_profile": "coding",
+  "allowed_paths": ["src/assigned-module.py"],
+  "allowed_operations": ["inspect", "search", "write_assigned_paths", "run_checks"],
+  "allowed_check_ids": ["unit-tests", "lint"],
+  "acceptance_criteria": [{"criterion_id": "AC-1", "description": "Observable outcome"}],
+  "dependencies": [],
+  "constraints": ["Follow repository instructions"],
+  "repository_context": ["README.md#architecture"]
+}

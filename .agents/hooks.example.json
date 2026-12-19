@@ -1,0 +1,23 @@
+{
+  "usage-meter": {
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "python .agent-standard/antigravity_adapter.py",
+        "timeout": 30
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .agent-standard/antigravity_adapter.py",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

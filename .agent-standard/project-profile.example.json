@@ -1,0 +1,19 @@
+{
+  "profile_version": 2,
+  "project_id": "replace-with-stable-project-id",
+  "risk_tier": "routine",
+  "data_classification": "internal",
+  "approval_required": ["scope_change", "material_architecture_decision", "external_data_disclosure", "destructive_action", "production_release", "residual_critical_risk"],
+  "optional_task_limits": {
+    "max_calls": null,
+    "max_input_tokens": null,
+    "max_output_tokens": null,
+    "max_elapsed_seconds": null
+  },
+  "cost_reporting": "on_demand",
+  "required_roles_by_risk": {
+    "routine": ["Vishnu"],
+    "elevated": ["Brahma", "Vishnu", "Shiva", "Parvati"],
+    "critical": ["Brahma", "Vishvakarma", "Vishnu", "Shiva", "Parvati"]
+  }
+}

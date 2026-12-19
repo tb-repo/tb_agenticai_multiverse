@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:portable-agent-standard:agent-result:v2",
+  "title": "Portable agent result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "agent",
+    "status",
+    "findings",
+    "evidence",
+    "criteria",
+    "assumptions",
+    "uncertainty",
+    "risks"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "agent": {
+      "type": "string",
+      "enum": [
+        "Brahma",
+        "Saraswati",
+        "Vishvakarma",
+        "Vishnu",
+        "Shiva",
+        "Parvati"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "COMPLETE",
+        "BLOCKED",
+        "NEEDS_INPUT",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_id",
+          "claim",
+          "source",
+          "location",
+          "verification"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "claim": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "location": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "observed_at_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source_version": {
+            "type": "string"
+          },
+          "verification": {
+            "type": "string",
+            "enum": [
+              "direct",
+              "deterministic_check",
+              "primary_source",
+              "human_review",
+              "unverified"
+            ]
+          }
+        }
+      }
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion_id",
+          "status",
+          "evidence_ids"
+        ],
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "not_checked"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "pass"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "evidence_ids": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "files_changed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "checks_run": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "check_id",
+          "status"
+        ],
+        "properties": {
+          "check_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "failed",
+              "not_run"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    },
+    "council_position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proposed_option",
+        "agreement_status",
+        "rationale",
+        "unresolved_objections",
+        "evidence_ids"
+      ],
+      "properties": {
+        "proposed_option": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "agreement_status": {
+          "type": "string",
+          "enum": [
+            "propose",
+            "agree",
+            "disagree"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "unresolved_objections": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "agreement_status": {
+                "const": "disagree"
+              }
+            },
+            "required": [
+              "agreement_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unresolved_objections": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "agreement_status": {
+                "const": "agree"
+              }
+            },
+            "required": [
+              "agreement_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unresolved_objections": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
